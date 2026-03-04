@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+.ruff_cache
+*.pyc
+.idea/
+*.coverage
+reports/
+.env
+automation-framework/
+webdriver/
+*.log
+selenium-debug.log
+chromedriver.log
+geckodriver.log
+venv/
+.opencode/

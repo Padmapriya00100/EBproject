@@ -1,0 +1,99 @@
+[tool.pytest.ini_options]
+
+# The primary test paths where pytest will look for tests
+testpaths = ["tests/ui", "tests/api"]
+
+# The pattern for identifying test files; in this case, it will look for any files starting with "test_"
+python_files = "test_*.py"
+
+# The naming convention for test classes; all classes starting with "Test" are considered as test cases
+python_classes = "Test*"
+
+# The naming convention for test functions; all functions starting with "test_" will be treated as test functions
+python_functions = "test_*"
+
+# Configure logging behavior for command-line output during test runs
+log_cli = true
+# Sets the default logging level to INFO
+log_cli_level = "INFO"
+# Defines the format for log messages, including timestamp, log level, and the actual message
+log_cli_format = "%(asctime)s [%(levelname)s] %(message)s"
+# Sets the date format for timestamps in the log messages
+log_cli_date_format = "%Y-%m-%d %H:%M:%S"
+
+# Specify default command-line options for pytest
+addopts = [
+    '--capture=tee-sys', # Captures and tees system output (stdout/stderr) for better traceability in logs
+    '--clean-alluredir', # Clean the directory for allure reports
+    '--junitxml=./reports/xml-reports/xml_report.xml', # JUnit XML report of test results (only for UI)
+    '--self-contained-html', # Ensures the HTML report is standalone with embedded resources
+    '--reruns=2', # Specified the number of attempts to rerun a failed test
+    '--cache-clear', # Clears pytest cache
+    '--headless', # Flag to run tests in headless mode
+]
+
+# Define custom markers to organize and select tests with specific attributes
+markers = [
+    "admin: Covers specific tests related to admin dashboard",
+    "classes: Covers specific tests related to classes page",
+    "device: Tests that run only for desktop or mobile, example - device(only='desktop')",
+    "games: Covers specific tests related to games page",
+    "headed: Runs the tests in headed mode",
+    "prod: Marks tests only for the prod environment",
+    "profile: Covers specific tests related to profile page",
+    "regression: Thorough tests covering core functionality",
+    "smoke: Quick tests to check basic functionality",
+    "stage: Marks test only for the stage environment",
+    "student: Covers specific tests based on role of student",
+    "teacher: Covers specific tests based on role of teacher"
+]
+
+filterwarnings = ["ignore:Self-contained HTML report includes link to external resources"]
+
+[tool.ruff]
+
+line-length = 120
+
+include = ["*.py"]
+
+exclude = [
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".git-rewrite",
+    ".hg",
+    ".ipynb_checkpoints",
+    "*.md",
+    ".mypy_cache",
+    ".nox",
+    ".pants.d",
+    ".pyenv",
+    ".pytest_cache",
+    ".pytype",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    ".vscode",
+    "__pypackages__",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "node_modules",
+    "site-packages",
+    "venv",
+    "common/"
+]
+
+[tool.ruff.format]
+quote-style = "single"
+line-ending = "auto"
+skip-magic-trailing-comma = true
+docstring-code-format = true
+docstring-code-line-length = 50
+
+[tool.ruff.lint]
+# Do not use bare `except` (`E722`).
+ignore = ["E722"]
